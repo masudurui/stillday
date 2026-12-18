@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Stillday support</title>
+<title>Stillday</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&display=swap" rel="stylesheet">
@@ -13,7 +13,7 @@
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Geist,ui-sans-serif,system-ui,-apple-system,sans-serif;overflow-x:clip}
 a{color:var(--acc);text-underline-offset:3px}
-a:focus-visible,summary:focus-visible,button:focus-visible{outline:2px solid var(--acc);outline-offset:3px;border-radius:4px}
+a:focus-visible{outline:2px solid var(--acc);outline-offset:3px;border-radius:4px}
 header,main,footer{max-width:760px;margin:0 auto;padding-inline:24px}
 header{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-block:28px}
 .brand{display:flex;align-items:center;gap:10px;font-weight:600;font-size:17px;color:var(--ink);text-decoration:none}
@@ -23,121 +23,35 @@ nav a{color:var(--mute);text-decoration:none}nav a[aria-current]{color:var(--ink
 nav a:hover{color:var(--ink)}
 h1{font-size:clamp(32px,6vw,48px);line-height:1.05;font-weight:600;letter-spacing:-.02em;margin:40px 0 16px}
 .lede{font-size:19px;color:var(--mute);margin:0 0 32px;max-width:36em}
-.contact{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;background:var(--panel);border-radius:20px;padding:22px 24px;margin:0 0 20px}
-.contact b{font-weight:600;font-size:18px}
-.contact span{color:var(--mute);font-size:15px;flex:1 1 220px}
-.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:12px;border:0;background:var(--acc);color:#fff;font:inherit;font-weight:500;cursor:pointer;text-decoration:none}
-.keys{background:var(--panel);border-radius:20px;padding:24px;margin:0 0 48px}
-.keys h2{margin:0 0 14px}
-.kgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin:0;padding:0;list-style:none}
-.kgrid li{display:flex;align-items:center;justify-content:space-between;gap:12px;background:var(--bg);border-radius:12px;padding:10px 12px;font-size:15px}
-kbd{display:inline-flex;gap:3px}
-kbd span{font:500 14px/1 Geist,system-ui,sans-serif;min-width:28px;height:28px;padding:0 7px;display:inline-grid;place-items:center;border-radius:7px;background:var(--panel);border:1px solid var(--line);box-shadow:0 1px 0 var(--line);white-space:nowrap}
-h2{font-size:21px;font-weight:600;letter-spacing:-.01em;margin:40px 0 12px}
-details{border-top:1px solid var(--line)}
-details:last-of-type{border-bottom:1px solid var(--line)}
-summary{cursor:pointer;list-style:none;padding:16px 32px 16px 0;font-weight:500;font-size:17px;position:relative;min-height:44px}
-summary::-webkit-details-marker{display:none}
-summary::after{content:"";position:absolute;right:6px;top:50%;width:9px;height:9px;border-right:2px solid var(--mute);border-bottom:2px solid var(--mute);transform:translateY(-70%) rotate(45deg);transition:transform .2s}
-details[open] summary::after{transform:translateY(-30%) rotate(-135deg)}
-details>div{padding:0 0 18px;color:var(--ink)}
-details p,details li{max-width:66ch;margin:0 0 10px}
-details ol,details ul{padding-left:20px;margin:0 0 10px}
-.note{color:var(--mute);font-size:14px}
+.fig{background:var(--panel);border-radius:20px;padding:28px;margin:0 0 48px}
+.fig svg{display:block;width:100%;height:auto;max-height:260px}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:20px 0 0;padding:0;list-style:none}
+.facts li{background:var(--bg);border-radius:12px;padding:12px 14px;font-size:15px;line-height:1.35}
+.facts b{display:block;font-weight:600}
+.facts span{color:var(--mute);font-size:14px}
+h2{font-size:21px;font-weight:600;letter-spacing:-.01em;margin:40px 0 8px}
+p,li{max-width:66ch}
+main ul{padding-left:20px}
+main li{margin:4px 0}
+.date{color:var(--mute);font-size:14px}
 footer{border-top:1px solid var(--line);margin-top:64px;padding-block:28px 48px;color:var(--mute);font-size:14px;display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
 footer a{color:var(--mute)}
-@media(prefers-reduced-motion:reduce){summary::after{transition:none}}
 </style>
+<style>.links{display:grid;gap:12px;margin:0 0 48px;padding:0;list-style:none}.links a{display:block;background:var(--panel);border-radius:16px;padding:18px 20px;color:var(--ink);text-decoration:none;font-weight:600;font-size:18px}.links span{display:block;color:var(--mute);font-weight:400;font-size:15px}.links a:hover{outline:1px solid var(--line)}</style>
 </head>
 <body>
 <header>
-  <a class="brand" href="../"><span class="mark" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3.5 8.5l3 3 6-7" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Stillday</a>
-  <nav><a href="../privacy/">Privacy</a><a href="#" aria-current="page">Support</a></nav>
+  <a class="brand" href="./"><span class="mark" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3.5 8.5l3 3 6-7" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Stillday</a>
+  <nav><a href="privacy.html">Privacy</a><a href="support.html">Support</a></nav>
 </header>
 <main>
-  <h1>Stillday support</h1>
-  <p class="lede">Answers to common questions about Stillday for Mac. Can't find what you need? Write to us and we'll reply as soon as we can.</p>
-
-  <div class="contact">
-    <b>Email support</b>
-    <span id="addr">Address coming soon</span>
-    <button class="btn" id="copy" type="button">Copy address</button>
-  </div>
-  <p class="note">When you write, it helps to include your Stillday version (Stillday menu, About Stillday) and your macOS version.</p>
-
-  <section class="keys" aria-labelledby="k">
-    <h2 id="k">Keyboard shortcuts</h2>
-    <ul class="kgrid" id="kgrid"></ul>
-  </section>
-
-  <h2>Questions</h2>
-  <details>
-    <summary>How do I back up my tasks?</summary>
-    <div>
-      <p>Stillday keeps everything on your Mac, so a backup is a file you save yourself. Open Settings (⌘,), choose the Data tab and click Export Backup. Stillday saves all your lists, projects and notes as one JSON file, wherever you choose. Keep a copy somewhere safe, such as an external drive or a cloud folder.</p>
-      <p>Time Machine backs up Stillday's data too, along with the rest of your Mac.</p>
-    </div>
-  </details>
-  <details>
-    <summary>How do I restore a backup or move to a new Mac?</summary>
-    <div>
-      <ol>
-        <li>On the old Mac, open Settings, choose Data, click Export Backup and save the file.</li>
-        <li>Copy the file to the new Mac (AirDrop, a USB drive or a cloud folder all work).</li>
-        <li>Install Stillday on the new Mac, open Settings, choose Data, click Import Backup and pick the file.</li>
-      </ol>
-      <p>Stillday only opens files you choose, and nothing is sent over the internet along the way.</p>
-    </div>
-  </details>
-  <details>
-    <summary>Why does Stillday ask for calendar access?</summary>
-    <div>
-      <p>Stillday can show your calendar events next to your tasks in Today and Upcoming, so you can plan your day around them. Access is read only: Stillday never adds, changes or deletes events, and your events never leave your Mac.</p>
-      <p>It's optional. Everything else works without it.</p>
-    </div>
-  </details>
-  <details>
-    <summary>How do I turn calendar access on or off later?</summary>
-    <div>
-      <p>Open System Settings, go to Privacy &amp; Security, then Calendars, and switch Stillday on or off. If events don't appear after you turn it on, quit and reopen Stillday.</p>
-    </div>
-  </details>
-  <details>
-    <summary>What is Quick Entry?</summary>
-    <div>
-      <p>Press <kbd><span>⌃</span><span>⌥</span><span>Space</span></kbd> from any app to open a small Stillday window, type a task and press Return. It goes straight to your Inbox without switching apps.</p>
-    </div>
-  </details>
-  <details>
-    <summary>Does Stillday sync between my devices?</summary>
-    <div>
-      <p>No. Stillday is deliberately local only and never connects to the internet. To move your data, use Export Backup and Import Backup as described above.</p>
-    </div>
-  </details>
-  <details>
-    <summary>Does Stillday collect any of my data?</summary>
-    <div>
-      <p>No. There are no accounts, no analytics and no tracking. Read the full <a href="../privacy/">privacy policy</a>.</p>
-    </div>
-  </details>
+  <h1>Stillday</h1>
+  <p class="lede">A calm, local-only task manager for Mac. Your tasks stay on your Mac, with no accounts and no tracking.</p>
+  <ul class="links">
+    <li><a href="privacy.html">Privacy policy<span>Stillday collects no data.</span></a></li>
+    <li><a href="support.html">Support<span>Shortcuts, backups, calendar access and contact.</span></a></li>
+  </ul>
 </main>
-<footer><span>© 2026 Stillday</span><span><a href="../privacy/">Privacy</a> · <a href="#">Support</a></span></footer>
-<script>
-{
-  const keys = [
-    ['Inbox', ['⌘','1']], ['Today', ['⌘','2']], ['Upcoming', ['⌘','3']],
-    ['Anytime', ['⌘','4']], ['Someday', ['⌘','5']], ['Logbook', ['⌘','6']],
-    ['New task', ['⌘','N']], ['Search', ['⌘','F']], ['Quick Entry, from any app', ['⌃','⌥','Space']]
-  ];
-  document.getElementById('kgrid').innerHTML = keys.map(([l, k]) =>
-    `<li><span>${l}</span><kbd>${k.map(c => `<span>${c}</span>`).join('')}</kbd></li>`).join('');
-  const btn = document.getElementById('copy');
-  btn.addEventListener('click', async () => {
-    try { await navigator.clipboard.writeText(document.getElementById('addr').textContent.trim()); btn.textContent = 'Copied'; }
-    catch { btn.textContent = 'Select and copy above'; }
-    setTimeout(() => btn.textContent = 'Copy address', 2000);
-  });
-}
-</script>
+<footer><span>© 2026 Stillday</span><span><a href="privacy.html">Privacy</a> · <a href="support.html">Support</a></span></footer>
 </body>
 </html>
